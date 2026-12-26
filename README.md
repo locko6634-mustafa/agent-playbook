@@ -99,7 +99,7 @@ edit the same file, or review each other forever.
 **How it works.** Every job passes five stops: *size up, brief, build, inspect, sign off.*
 
 ```mermaid
-flowchart LR
+flowchart TD
     U[Size up] -->|no reason for a crew| B[Build alone]
     U -->|space, speed or fresh eyes| T[Brief] --> P[Build in parallel]
     B --> K[Automatic checks]
@@ -225,7 +225,7 @@ the report says so. [Skill file](skills/sound-finder/SKILL.md)
 |---|---|
 | audit, crew-chief, sprint, handoff | Run once each by fresh agents on demo-shop. [Results](examples/README.md) |
 | manager and sound-check scripts | 12 automated tests, on Windows and Linux in CI |
-| Plugin package | Passes `claude plugin validate` |
+| Plugin package | Passes `claude plugin validate`, and installs in a clean configuration with all seven skills |
 | manager conversation, sound-check listening, sound-finder search | I use my own Turkish versions. These English versions have not had a full run yet |
 | Automatic loading by request | Not measured yet |
 

@@ -207,7 +207,7 @@ yazar. [Skill dosyası](skills/sound-finder/SKILL.md)
 |---|---|
 | audit, crew-chief, sprint, handoff | Yeni ajanlarla demo-shop üzerinde birer kez çalıştırıldı. [Sonuçlar](examples/README.md) |
 | manager ve sound-check betikleri | 12 otomatik test; CI'da Windows ve Linux üzerinde |
-| Eklenti paketi | `claude plugin validate` kontrolünden geçiyor |
+| Eklenti paketi | `claude plugin validate` kontrolünden geçiyor, temiz ayarda yedi skill'le birlikte kuruluyor |
 | manager'ın konuşma kısmı, sound-check'in dinletme kısmı, sound-finder araması | Kendi Türkçe sürümlerimi kullanıyorum. Bu İngilizce sürümler henüz baştan sona çalıştırılmadı |
 | İsteğe göre kendiliğinden yüklenme | Henüz ölçülmedi |
 
