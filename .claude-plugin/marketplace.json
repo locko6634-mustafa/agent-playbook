@@ -1,0 +1,12 @@
+{
+  "name": "agent-playbook",
+  "description": "Working habits for Claude Code, packaged as skills.",
+  "owner": { "name": "Mustafa Ayverdi", "url": "https://mustafaayverdi.com" },
+  "plugins": [
+    {
+      "name": "playbook",
+      "source": "./",
+      "description": "Seven working habits for Claude Code: delegate, audit, hand off, manage sessions, run a sprint, and find and check sound."
+    }
+  ]
+}

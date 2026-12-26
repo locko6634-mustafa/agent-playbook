@@ -1,0 +1,10 @@
+{
+  "name": "playbook",
+  "description": "Seven working habits for Claude Code: delegate, audit, hand off, manage sessions, run a sprint, and find and check sound, with evidence at every step.",
+  "version": "1.0.0",
+  "author": { "name": "Mustafa Ayverdi", "url": "https://mustafaayverdi.com" },
+  "homepage": "https://mustafaayverdi.com/projeler/agent-playbook",
+  "repository": "https://github.com/locko6634-mustafa/agent-playbook",
+  "license": "MIT",
+  "keywords": ["claude-code", "skills", "agents", "workflow", "audit", "handoff"]
+}
