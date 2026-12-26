@@ -33,6 +33,15 @@ class SkillFilesTest(unittest.TestCase):
             for path in SKILLS:
                 self.assertIn(f"skills/{path.parent.name}/SKILL.md", text, name)
 
+    def test_both_readmes_picture_every_skill(self):
+        for name, lang in (("README.md", "en"), ("README.tr.md", "tr")):
+            text = (ROOT / name).read_text(encoding="utf-8")
+            pictures = re.findall(r'<img src="([^"]+)"', text)
+            for picture in pictures:
+                self.assertTrue((ROOT / picture).is_file(), f"{name}: {picture}")
+            for path in SKILLS:
+                self.assertIn(f"docs/images/skills/{lang}/{path.parent.name}.svg", pictures, name)
+
     def test_manifests(self):
         plugin = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
         market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))

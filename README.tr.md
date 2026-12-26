@@ -28,6 +28,21 @@ kısmı bilerek konmuştu. Girişsiz çökme gibi bazılarını ise kimse bilere
 
 ## Yedi skill
 
+<table>
+  <tr>
+    <td width="25%" valign="top"><a href="#crew-chief-ekip-şefi"><img src="docs/images/skills/tr/crew-chief.svg" width="100%" alt="Baretli bir şefin üç kişilik ekibi; üçüncüsü işi onaylıyor"></a><br><b><a href="#crew-chief-ekip-şefi">crew-chief</a></b><br>İşi ekip yapar, başkası denetler</td>
+    <td width="25%" valign="top"><a href="#audit-denetim"><img src="docs/images/skills/tr/audit.svg" width="100%" alt="Hatalı kod satırının üstünde büyüteç"></a><br><b><a href="#audit-denetim">audit</a></b><br>Gerçek sorunları kanıtıyla bulur</td>
+    <td width="25%" valign="top"><a href="#handoff-devir"><img src="docs/images/skills/tr/handoff.svg" width="100%" alt="Eski sohbetten yenisine geçen not kâğıdı"></a><br><b><a href="#handoff-devir">handoff</a></b><br>Yeni sohbet kaldığı yerden sürer</td>
+    <td width="25%" valign="top"><a href="#manager-müdür"><img src="docs/images/skills/tr/manager.svg" width="100%" alt="Sizi bekliyor satırı öne çıkan sohbet listesi"></a><br><b><a href="#manager-müdür">manager</a></b><br>Hangi sohbet sizi bekliyor, gösterir</td>
+  </tr>
+  <tr>
+    <td width="25%" valign="top"><a href="#sprint"><img src="docs/images/skills/tr/sprint.svg" width="100%" alt="Yapılacaklar listesi: Tasarım ve Ödeme bitti, sırada Yayına al"></a><br><b><a href="#sprint">sprint</a></b><br>Biten, kalan ve sıradaki iş</td>
+    <td width="25%" valign="top"><a href="#sound-check-ses-kontrolü"><img src="docs/images/skills/tr/sound-check.svg" width="100%" alt="Kulaklık içinde, hatalı yeri kırmızı ses dalgası"></a><br><b><a href="#sound-check-ses-kontrolü">sound-check</a></b><br>Sesteki hatayı bulur ve ölçer</td>
+    <td width="25%" valign="top"><a href="#sound-finder-ses-bulma"><img src="docs/images/skills/tr/sound-finder.svg" width="100%" alt="Tıklama sesi araması ve seçilen CC0 kayıt"></a><br><b><a href="#sound-finder-ses-bulma">sound-finder</a></b><br>Lisansı temiz ses bulur</td>
+    <td width="25%" valign="top"><a href="#kurulum"><img src="docs/images/skills/tr/install.svg" width="100%" alt="Eklentiyi kuran ve yedi skill gösteren komut ekranı"></a><br><b><a href="#kurulum">Kurulum</a></b><br>Tek kurulumla yedisi birden</td>
+  </tr>
+</table>
+
 | Siz dersiniz ki | Skill | Elinize geçen |
 |---|---|---|
 | "Şunu yap, büyük iş" | [crew-chief](#crew-chief-ekip-şefi) | Doğru bölünmüş ve yazmayan biri tarafından denetlenmiş iş |

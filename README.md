@@ -28,6 +28,21 @@ planted. Others, such as the crash without a sign-in, nobody had put there on pu
 
 ## The seven skills
 
+<table>
+  <tr>
+    <td width="25%" valign="top"><a href="#crew-chief"><img src="docs/images/skills/en/crew-chief.svg" width="100%" alt="A foreman's hard hat above a crew of three; the third one signs the work off"></a><br><b><a href="#crew-chief">crew-chief</a></b><br>A crew does the work, someone else inspects it</td>
+    <td width="25%" valign="top"><a href="#audit"><img src="docs/images/skills/en/audit.svg" width="100%" alt="A magnifying glass over a faulty line of code"></a><br><b><a href="#audit">audit</a></b><br>Finds the real problems, with proof</td>
+    <td width="25%" valign="top"><a href="#handoff"><img src="docs/images/skills/en/handoff.svg" width="100%" alt="A note passing from an old chat to a new one"></a><br><b><a href="#handoff">handoff</a></b><br>A new chat continues where the old one stopped</td>
+    <td width="25%" valign="top"><a href="#manager"><img src="docs/images/skills/en/manager.svg" width="100%" alt="A list of chats with one row marked Waiting for you"></a><br><b><a href="#manager">manager</a></b><br>Shows which chat is waiting for you</td>
+  </tr>
+  <tr>
+    <td width="25%" valign="top"><a href="#sprint"><img src="docs/images/skills/en/sprint.svg" width="100%" alt="A to-do list: Design and Payment are done, Release is next"></a><br><b><a href="#sprint">sprint</a></b><br>What is done, what is left, what is next</td>
+    <td width="25%" valign="top"><a href="#sound-check"><img src="docs/images/skills/en/sound-check.svg" width="100%" alt="A sound wave inside headphones, the faulty part in red"></a><br><b><a href="#sound-check">sound-check</a></b><br>Finds the fault in the audio and measures it</td>
+    <td width="25%" valign="top"><a href="#sound-finder"><img src="docs/images/skills/en/sound-finder.svg" width="100%" alt="A search for a click sound and the chosen CC0 recording"></a><br><b><a href="#sound-finder">sound-finder</a></b><br>Finds a sound with a clean license</td>
+    <td width="25%" valign="top"><a href="#install"><img src="docs/images/skills/en/install.svg" width="100%" alt="A terminal that installs the plugin and reports seven skills"></a><br><b><a href="#install">Install</a></b><br>One install brings all seven</td>
+  </tr>
+</table>
+
 | You say | Skill | You get |
 |---|---|---|
 | "Build this, it is a big one" | [crew-chief](#crew-chief) | Work split sensibly and inspected by someone who did not write it |
