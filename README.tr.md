@@ -238,8 +238,6 @@ Yaşanmış bir hata, yeni bir kuraldan daha değerlidir.
 `crew-chief` için [avenoxskills](https://github.com/avenoxai/avenoxskills) içindeki devretme
 politikasından esinlenildi.
 
-Yapan: [Mustafa Ayverdi](https://mustafaayverdi.com). İlgili araç:
-[Ajan İzleyici](https://github.com/locko6634-mustafa/ajan-izleyici), Claude Code ajanlarını
-çalışırken gösteren yerel panel.
+Yapan: [Mustafa Ayverdi](https://mustafaayverdi.com).
 
 [MIT Lisansı](LICENSE)

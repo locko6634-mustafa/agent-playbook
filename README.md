@@ -260,8 +260,6 @@ python -m unittest discover -s tests
 `crew-chief` was inspired by the delegation policy in
 [avenoxskills](https://github.com/avenoxai/avenoxskills).
 
-Made by [Mustafa Ayverdi](https://mustafaayverdi.com). Related:
-[Ajan İzleyici](https://github.com/locko6634-mustafa/ajan-izleyici), a local dashboard that
-shows Claude Code sub-agents while they work.
+Made by [Mustafa Ayverdi](https://mustafaayverdi.com).
 
 [MIT License](LICENSE)
