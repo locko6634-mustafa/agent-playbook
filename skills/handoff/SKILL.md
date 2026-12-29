@@ -23,6 +23,8 @@ own section and do not delete what others wrote.
 ```
 ## <task>, <date>
 Done: <finished, with evidence such as a test result; say if it is not committed>
+Known: <facts about the next step that took work to find out>
+The user's own changes: <uncommitted work that is not part of this task>
 Left: <remaining, in order>
 Found on the way: <problems outside this task>
 Open decisions: <what only the user can answer>
@@ -30,8 +32,11 @@ Not verified: <what looks finished but was not checked>
 Next step: <one concrete action>
 ```
 
-Check it against reality before saving: look at `git status` and the last test
-run, not only at your memory of the chat. Never write secrets into it.
+The title is the task that continues; a finished one goes under Done. Leave out lines
+that would be empty. Check the record against reality before saving: look at `git status` and the last test
+run, not only at your memory of the chat. Never write secrets into it. Do not commit
+the file on your own: it may name open security holes. In a public repository, say so
+and suggest adding it to `.gitignore`.
 
 **2. Write the prompt, two to five lines:**
 
@@ -62,8 +67,12 @@ that says "test the audit skill" proves nothing, because it gives the answer awa
   load, what to look for in the output, and what failure looks like.
 - The new session must not carry over this conversation. Say so in one line.
 - Before handing it over, read the skill being tested, so the checklist names its
-  real output, and check that it is installed where the trial will run. Otherwise
-  a failure says nothing.
-- Look for files that give the answer away, such as an earlier `HANDOFF.md`. If
-  there is one, suggest a clean copy of the project.
+  real output, and check that it is installed where the trial will run: is it in your
+  own skill list, in `~/.claude/skills`, in the project's `.claude/skills` or in the
+  output of `claude plugin list`? If you cannot find it, say that first; a failure
+  would prove nothing.
+- Look for anything that gives the answer away or imitates the result: an earlier
+  `HANDOFF.md`, another skill for the same work, a rule in `CLAUDE.md`. Name it and
+  suggest a copy of the project folder without it. Keep unfinished work in the copy if
+  the trial needs it.
 - Blind mode writes no record. Remove notes or files the trial created only after the user agrees.

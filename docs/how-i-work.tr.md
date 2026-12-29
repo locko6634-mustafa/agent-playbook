@@ -20,7 +20,10 @@ O günden beri biten iş kanıtıyla gelir: test sonucu, değişiklik dökümü,
 birinin açıp baktığı sayfa. Rapor neyin *kontrol edilmediğini* de yazar. Çoğu zaman en
 işe yarayan satır odur.
 
-→ [`audit`](../skills/audit/SKILL.md), [`manager`](../skills/manager/SKILL.md)
+Bir değişikliğin ne zaman commit edileceğini de aynı çizgi belirler: kontroller çalışmıştır,
+commit yalnız o işi içerir ve benim o sırada düzenlediğim ne varsa dokunulmadan durur.
+
+→ [`finish-line`](../skills/finish-line/SKILL.md), [`audit`](../skills/audit/SKILL.md), [`manager`](../skills/manager/SKILL.md)
 
 ## 2. Yapan, kendi işini denetlemez
 

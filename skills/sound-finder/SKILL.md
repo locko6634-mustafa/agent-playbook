@@ -1,23 +1,28 @@
 ---
 name: sound-finder
-description: Finds, selects and documents sound effects with a clean license for games, videos and apps (Freesound CC0, Kenney, Sonniss GDC). Use when a project needs a click, impact, coin, ambience or other effect, or when a current sound feels weak, before generating audio with code. Not for speech, voice-over or music composition.
+description: Finds, selects and documents sound effects with a clean license for games, videos and apps (Freesound CC0, Kenney, Sonniss GDC). Use when a project needs a click, impact, coin, ambience or other effect, or when a current sound is to be replaced, before generating audio with code. Not for judging an existing sound (sound-check), speech, voice-over or music composition.
 ---
 
 # Sound finder
 
 Look for a real recording before you synthesize one. Sounds generated with code
 tend to feel thin. The user should not have to pick from a list of twenty:
-choose the best one, put it in place, and let them hear it in the product.
+choose the best one, ask once before downloading, put it in place, and let them hear it
+in the product.
 
 ## Where to look, in order
 
+Stop at the first source that has a good match. If a page refuses automated reading, do
+not work around it: use the next source and name the one you could not read.
+
 1. The project's own sound folder and rules.
 2. **[Freesound](https://freesound.org)** for a specific real-world sound. Set
-   the license filter to `Creative Commons 0`.
+   the license filter to `Creative Commons 0`. Downloading needs a free account, so
+   the user downloads the file and tells you where it is.
 3. **[Kenney](https://kenney.nl/assets)** for interface sounds, clicks, impacts
    and coins.
 4. **[Sonniss GDC bundles](https://gdc.sonniss.com)** for rich recordings. The
-   archives are several gigabytes: confirm in the track list that the sound is
+   archives are several gigabytes in total: confirm in the track list that the sound is
    there, then download only that archive.
 5. If nothing fits, generate it with code and say why the others did not fit.
 
@@ -37,17 +42,18 @@ choose the best one, put it in place, and let them hear it in the product.
 You cannot hear the file. Use what you can see and measure:
 
 - description, tags, rating, downloads, duration and recording quality;
-- the waveform: a clean start, no long silence, separate single hits;
+- the waveform, if you have a browser: a clean start, no long silence, separate hits;
 - for a sound that plays often, a recording with several variations, plus a
   small random pitch change at playback;
-- for impacts, the share of energy between 150 and 400 Hz. That is the body of
-  the hit. The `sound-check` skill measures it.
+- after the download, for impacts: the energy between 150 and 400 Hz. That is the body
+  of the hit. The `sound-check` skill measures it, if it is available.
 
 ## Downloading
 
 Tell the user the file name, source and size, and download after they agree. If
 a site needs a sign-in, the user signs in; never create an account or type a
-password. Check that the file really is audio before copying it into the project.
+password. In that message give your choice, the license as you saw it on the page, why
+you chose it and its weak points. Check that the file really is audio before copying it into the project.
 
 ## Report
 

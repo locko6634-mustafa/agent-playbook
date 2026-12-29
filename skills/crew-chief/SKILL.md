@@ -1,6 +1,6 @@
 ---
 name: crew-chief
-description: Runs a job with a crew of Claude Code sub-agents and stays accountable for the result. Decides whether a crew is needed at all, writes briefs with a finish line, keeps parallel writers apart, and sends risky work through an independent inspection that ends after two rounds. Load before starting any sub-agent or splitting a large task. Not for small edits that one agent can finish alone.
+description: Runs a job with a crew of Claude Code sub-agents and stays accountable for the result. Decides whether a crew is needed at all, writes briefs with a finish line, keeps parallel writers apart, and sends risky work through an independent inspection that ends after two rounds. Load at the start of a large task (several parts, many files or broad research) and before starting any sub-agent. Not for small edits that one agent can finish alone (finish-line).
 ---
 
 # Crew chief
@@ -20,8 +20,10 @@ A crew helps in three situations. Name the one that applies before you start:
 - **Fresh eyes:** a mistake here is expensive, and the person who built it is
   the worst one to look for it.
 
-None of the three? Work alone; stop 4 still applies to what you build yourself. A three-file fix, a note, a quick look or a
-discussion is finished sooner than it is explained.
+None of the three? Work alone; stop 4 still applies to what you build yourself. One
+inspector at the end is not a crew, so it also fits "only if it is worth it". A
+three-file fix, a note, a quick look or a discussion is finished sooner than it is
+explained.
 
 Whatever you hand out, open the few files that settle the main decision with
 your own eyes.
@@ -51,7 +53,8 @@ Then choose who gets it, by asking what happens if they have to improvise:
 
 Torn between two? Take the more capable one; redoing work costs more than the
 difference. Write the model into each call yourself so that it is a choice and
-not an accident. If the user picks a model, theirs wins for that job.
+not an accident. If the user picks a model, theirs wins for that job. If a model named
+here is not available, use the strongest one that is and say so.
 
 If a large crew may run into the usage limit, say so in one sentence before
 starting. When you cannot see the limit, say that instead.
@@ -62,9 +65,14 @@ starting. When you cannot see the limit, say that instead.
   or they run one after the other.
 - Start the parts that do not depend on each other together.
 - Writers who work at the same time get `isolation: "worktree"`, but look at
-  `git status --short` first. A worktree may begin at the last commit, so
-  unsaved work in the target files would be invisible there. In that case stay
-  in the main folder and split by file.
+  `git status --short --branch` first. By default a worktree starts from the
+  default branch *on the remote*: uncommitted work, unpushed commits and your
+  current feature branch are invisible there. If the job builds on any of these,
+  stay in the main folder and split by file (or the user sets
+  `"worktree": {"baseRef": "head"}`, which adds local commits but still no
+  uncommitted work).
+- Crew members do not commit in the main folder. In a worktree they commit to
+  their own branch.
 - The user's uncommitted work is not in your way. Never stash, commit or
   overwrite it.
 
@@ -77,8 +85,9 @@ tests pass, does the file exist) is answered by the command, never by opinion.
 live system, has no tests, or is too large to hold in your head. Risk decides, not
 size: two lines in a permission check qualify. Start a new `opus` agent, not a
 fork. As evidence it gets three things: the original request, the full diff (new,
-untracked files included) and the output of the checks. Add only the project path,
-"change nothing", and the table below. Leave out the builder's explanation and your
+untracked files included; `git add -N <new files>` makes `git diff` show them, and
+`git restore --staged <file>` undoes it afterwards) and the output of the checks. Add only the project path, which changes are the user's own, a
+folder for test scripts outside the project, "change nothing", and the table below. Leave out the builder's explanation and your
 own opinion; an inspector who hears the story starts to believe it.
 
 Findings come in three kinds:
@@ -87,7 +96,7 @@ Findings come in three kinds:
 |---|---|---|
 | `error` | broken, unsafe, or outside the job | must be fixed |
 | `warning` | could be nicer | noted, never blocks |
-| `already there` | a problem older than this change | reported to the user, not fixed without asking |
+| `already there` | a problem older than this change | reported to the user, not fixed without asking; first in the report if the new work depends on it |
 
 **Two rounds, then stop.** The first inspection covers everything. The second
 looks only at whether the first round's `error` items are gone; with no `error`,
@@ -106,7 +115,8 @@ a few claims at their source.
 result or look at the page. Then tell the user what changed, what you saw
 yourself, what was not tested, which warnings remain and what was already there.
 
-You do the merging. When two changes collide and the right answer is not
+You do the merging, and the commit. If the `finish-line` skill is available, follow it
+for the checks and the commit. When two changes collide and the right answer is not
 obvious, show both to the user instead of picking a winner quietly.
 
 ---

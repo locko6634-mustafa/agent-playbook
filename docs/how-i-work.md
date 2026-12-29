@@ -20,7 +20,10 @@ Since then a finished job comes with evidence: a test run, a diff, a file, a pag
 somebody opened. A report also names what was *not* checked. That line is often
 the most useful one.
 
-→ [`audit`](../skills/audit/SKILL.md), [`manager`](../skills/manager/SKILL.md)
+The same line decides when a change may be committed: the checks ran, the commit holds
+that job and nothing else, and whatever I was editing myself is still there, untouched.
+
+→ [`finish-line`](../skills/finish-line/SKILL.md), [`audit`](../skills/audit/SKILL.md), [`manager`](../skills/manager/SKILL.md)
 
 ## 2. The one who builds does not inspect
 

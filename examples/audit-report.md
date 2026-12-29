@@ -7,6 +7,9 @@ What it did *not* report matters too. `listOrders` puts a column name straight i
 the SQL, which looks like an injection. The name comes from a fixed list, so it is
 safe, and the audit left it alone.
 
+One slip: findings 4 and 5 need a sign-in, so by the skill's own scale they are `high`,
+not `critical`.
+
 ---
 
 ## Audit: demo-shop, 2026-12-26

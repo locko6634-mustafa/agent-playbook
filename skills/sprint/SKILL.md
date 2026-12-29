@@ -1,6 +1,6 @@
 ---
 name: sprint
-description: Turns the project's own notes into a short sprint overview with finished work, open work, what is waiting on someone else and the three things the user should do next. Reads SPRINT.md or the file named in CLAUDE.md and never invents progress. Use only for "/sprint", "sprint status", "where are we", "what is left to do". It does not change notes without approval.
+description: Turns the project's own notes into a short sprint overview with finished work, open work, what is waiting on someone else and the three things the user should do next. Reads SPRINT.md or the file named in CLAUDE.md and never invents progress. Use only when the user asks for it with "/sprint", "sprint status", "where are we", "what is left to do", "what did we finish". It does not change notes without approval. Not for several chats at once (manager) or for judging whether a release is safe (audit).
 ---
 
 # Sprint overview
@@ -39,16 +39,18 @@ unclear, show both and say that they disagree.
 - A check mark needs the source to say the work is finished. "Almost" and
   "should work" are open.
 - Write nothing that is not in the source.
-- Order open work: overdue first, then by priority and dependency. Show the due
-  date when there is one, and mark items `(overdue)` or `(postponed)`.
+- Order open work: overdue first, then by due date, then in the order of the source.
+  Show the due date when there is one, mark items `(overdue)` or `(postponed)`, and
+  name the owner when it is not the user.
 - Leave shelved projects out.
 - "Waiting" holds only what depends on another person or a date. Do not repeat
   it in the project's list.
 - The next steps are at most three things the *user* has to do: the items they
   own, or a decision or approval that only they can give. Overdue first, then the
   ones that unblock other work. If there are fewer, list fewer.
-- If the notes contradict each other or are more than a week old, say it in one
-  line at the end and ask whether to update them. Do not write before the answer.
+- If the notes contradict each other, are more than a week old, or are behind what
+  this chat already did, say it in one line at the end and ask whether to update
+  them. The list still shows what the notes say. Do not write before the answer.
 
 ## Output
 
@@ -60,7 +62,7 @@ technical detail.
 
 **<Project>**: <status in one sentence>
 - ✅ <finished>
-- ⬜ <open> (due <date>)
+- ⬜ <open> (due <date>) (overdue)
 
 **Waiting**
 - **<topic>**: <what it is waiting for>

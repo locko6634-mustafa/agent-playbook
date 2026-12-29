@@ -22,7 +22,14 @@ def state_dir():
 
 def load():
     path = state_dir() / "reminders.json"
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    if not path.exists():
+        return []
+    try:
+        items = json.loads(path.read_text(encoding="utf-8"))
+        return [{"id": int(i["id"]), "when": datetime.strptime(i["when"], FORMAT).strftime(FORMAT),
+                 "task": str(i["task"])} for i in items]
+    except (ValueError, TypeError, KeyError):
+        sys.exit(f"{path} is damaged. Repair or rename it; nothing was changed.")
 
 
 def save(items):

@@ -29,11 +29,13 @@ its quota is used up, do the measurements and report "not listened to". Do not
 stop the job.
 
 **Privacy.** Listening uploads the file to another company. Ask before the first
-upload, and always for client material, private conversations or personal data.
+upload, and always for client material, private conversations or personal data. If the
+answer is no, or nobody answers, continue as if there were no listening tool.
 
 ## Voice-over
 
-1. Check the final mix, not only the raw voice.
+1. Check the final mix, not only the raw voice. Ask for the script if you do not have
+   it; without one you can only look for repeats, gaps and covered speech.
 2. **Do not give the model the script.** If it has the text, it reports the text
    instead of the sound. Ask for a word-for-word transcript and compare it with
    the script yourself.
@@ -51,11 +53,13 @@ upload, and always for client material, private conversations or personal data.
    Single files mislead.
 2. If there is an older version, `pair` writes both orders at equal loudness. Have
    both checked. Models tend to prefer the one they hear last, so if the verdict
-   changes with the order, throw it away.
+   changes with the order, throw it away. The pair hides a difference in loudness on
+   purpose, so report that number separately.
 3. Do not ask "which is better". Ask event by event: what do you hear, what does
    it resemble, what is unpleasant? Do not say which version is new.
-4. Compare the complaint with `stats`. "Weak" often shows up as less energy at
-   150-400 Hz or fewer hits per second.
+4. Compare the complaint with `stats`. "Weak" often shows up as a lower level at
+   150-400 Hz or, in a loop, fewer hits per second. Compare the level in dB: a share can
+   also fall because another band grew.
 
 ## How far to trust it
 
@@ -64,7 +68,8 @@ upload, and always for client material, private conversations or personal data.
 - Loudness, very short effects and exact cut points are measured, never asked.
 - A score is for sorting, not for rejecting. Let the user hear a borderline take
   before you discard it.
-- Fix only what was confirmed. After two rounds of fix and check, deliver and name
+- If the user asked for a check, report and offer the fix. If fixing is part of the job,
+  fix only what was confirmed, and keep the original file. After two rounds of fix and check, deliver and name
   what remains.
 
 ## Report

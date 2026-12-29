@@ -18,10 +18,13 @@ wrong, and only what survives reaches the report.
   file you may write is the history file described below. Reproducing a problem
   is welcome, but only on throwaway data outside the project (a temporary copy,
   an in-memory database), never against a live system.
-- **Agents:** run every scanner and verifier with `model: 'opus'`. If the
+- **Agents:** run every scanner and verifier with `model: 'opus'`, or with the
+  strongest model available if that one is not, and say which. If the
   `crew-chief` skill is available, load it first.
 - **Nothing invented.** A finding that cannot be verified is not reported. If
   there are only four real findings, report four.
+- **No sub-agents here?** Do both jobs yourself, test each claim again from scratch, and
+  write in the report that no independent agent checked it.
 - **Severity:** `critical`: data leak, broken authorization, or a crash that
   anyone can cause. `high`: data loss, wrong results that look right, or a crash
   that needs a sign-in. `medium`: real, but limited or unlikely. `low`: worth
@@ -47,7 +50,9 @@ wrong, and only what survives reaches the report.
    scanners' reasoning. It opens the code for each claim and answers `true`,
    `false` or `partly`, with evidence. Drop the false ones and rewrite the partly
    true ones to what was really confirmed.
-4. **Report.**
+   Something new that the verifier finds goes in only after you reproduced it.
+4. **Report**, in the user's language. One finding per root cause: what a single fix
+   closes is one finding. Name its effects in the same row.
 
 ```
 ## Audit: <project>, <date>
@@ -72,24 +77,40 @@ you cannot reach an area, write "not checked"; never guess a score.
 | Backups and monitoring | 10 | Automatic off-site backup, a restore that was really tried, uptime alerts |
 | Product | 10 | Legal and privacy pages, error pages, mobile layout |
 
-- An area the project does not have, or that was not checked, is left out and
-  its weight is shared among the others. The report always lists what was left
-  out, so a high score never hides a blind spot.
-- **Code security is calculated.** Start at 10 and subtract for each verified
-  finding: critical 3, high 1.5, medium 0.5, low 0.1. The minimum is 0.
+- **Needed but missing is a 0, not a gap.** No backup of data that must survive, no way
+  to start the server, no pipeline: the area counts and scores 0. The project's own
+  plans and the user's goal decide what is needed. Say in the reason whether it is "not
+  built yet" or "built but broken"; both score 0, but they are different news.
+- Count a gap once, in the area where it hurts most.
+- If part of an area cannot apply (the mobile layout of an API), score the rest of it.
+- An area this project really does not need (say why), or that you could not check, is
+  left out and its weight is shared among the others. The report always lists what was
+  left out and how many of the 100 points were scored. Below 60, call the score
+  provisional.
+- An open critical finding means "not ready", whatever the total says. Put that in the
+  first sentence.
+- **Code security is calculated.** Run steps 1 to 3 of the default mode for it, but
+  count every verified finding, not only the first ten. Start at 10 and subtract for
+  each one: critical 3, high 1.5, medium 0.5, low 0.1. The minimum is 0. Write the
+  number of findings per severity in the reason, so that progress shows even at 0.
 - For the other areas the agent scores against the table and gives a reason for
   each missing point.
 - The total is the weighted average with one decimal.
 
 ```
-## Production readiness: <project>, <date>: <score>/10 (previous: <score>, <date>)
+<Ready / not ready, and the main reason>
+## Production readiness: <project>, <date>: <score>/10 (previous: <score>, <date>, or "first audit")
+Scored: <n> of 100 points
 | Area | Score | Change | Reason (one line, with evidence) |
-Not checked: <areas and why>
-Blocks release: <critical findings with owner>
-Fastest way up: <the three jobs that add the most points, with owner>
+Left out: <areas, each "not needed" or "not checked", and why>
+Findings: <the table and the "Dropped" and "Not shown" lines of the default mode>
+Blocks release: <critical findings and missing essentials, with owner>
+Fastest way up: <up to three jobs in order, with owner and the total if each is done fully>
 ```
 
 ## After the report
+
+The two questions below go at the end of the same message.
 
 1. **History.** Offer to save the result in `docs/audit-history.md`, or in the
    place `CLAUDE.md` names: date, mode, score, open findings (`[ ]`) and closed
@@ -98,7 +119,8 @@ Fastest way up: <the three jobs that add the most points, with owner>
    you cannot tell, say so and suggest a private place.
 2. **Fixing.** Ask which findings to fix: critical and high, everything the
    agent can do, a selection, or none. List the `Human` items separately with
-   what the person has to do. Do not start fixing before the answer.
+   what the person has to do. Do not start fixing before the answer. If the
+   `finish-line` skill is available, use it for the fixes.
 3. **Scoring again.** Rerun only the areas that changed. Copy the others from
    the last record and mark them "kept". Show the difference to the previous
    score. A full rerun happens when the user asks for it.

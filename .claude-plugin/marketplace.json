@@ -6,7 +6,7 @@
     {
       "name": "playbook",
       "source": "./",
-      "description": "Seven working habits for Claude Code: delegate, audit, hand off, manage sessions, run a sprint, and find and check sound."
+      "description": "Eight working habits for Claude Code: delegate, finish cleanly, audit, hand off, manage sessions, run a sprint, and find and check sound."
     }
   ]
 }

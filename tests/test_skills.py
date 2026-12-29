@@ -9,7 +9,7 @@ SKILLS = sorted((ROOT / "skills").glob("*/SKILL.md"))
 
 class SkillFilesTest(unittest.TestCase):
     def test_frontmatter(self):
-        self.assertEqual(len(SKILLS), 7)
+        self.assertEqual(len(SKILLS), 8)
         for path in SKILLS:
             with self.subTest(path.parent.name):
                 head = path.read_text(encoding="utf-8").split("---\n")[1]
@@ -23,7 +23,7 @@ class SkillFilesTest(unittest.TestCase):
                 self.assertTrue((path.parent / script).is_file(), f"{path.parent.name}: {script}")
 
     def test_relative_links_work(self):
-        for path in [*ROOT.glob("*.md"), *ROOT.glob("docs/*.md")]:
+        for path in [*ROOT.glob("*.md"), *ROOT.glob("docs/*.md"), *ROOT.glob("examples/*.md")]:
             for link in re.findall(r"\]\((?!https?:|#|mailto:)([^)#]+)", path.read_text(encoding="utf-8")):
                 self.assertTrue((path.parent / link).exists(), f"{path.name}: {link}")
 
@@ -41,6 +41,45 @@ class SkillFilesTest(unittest.TestCase):
                 self.assertTrue((ROOT / picture).is_file(), f"{name}: {picture}")
             for path in SKILLS:
                 self.assertIn(f"docs/images/skills/{lang}/{path.parent.name}.svg", pictures, name)
+
+    def test_skill_count_is_the_same_everywhere(self):
+        self.assertEqual(len(SKILLS), 8, "update the words below together with the texts")
+        for name, right, wrong in (
+            ("README.md", "eight", "seven"),
+            ("README.tr.md", "sekiz", "yedi"),
+            (".claude-plugin/plugin.json", "eight", "seven"),
+            (".claude-plugin/marketplace.json", "eight", "seven"),
+        ):
+            text = (ROOT / name).read_text(encoding="utf-8").lower()
+            self.assertIn(right, text, name)
+            self.assertNotRegex(text, rf"\b{wrong}", name)
+
+    def test_finish_line_keeps_its_core_rules(self):
+        text = (ROOT / "skills/finish-line/SKILL.md").read_text(encoding="utf-8")
+        for rule in ("belongs to the user", "Never `git add .`", "did not run did not pass", "Pushing is publishing"):
+            self.assertIn(rule, text)
+
+    def test_every_skill_has_an_example_and_both_readmes_link_it(self):
+        listed = (ROOT / "examples/README.md").read_text(encoding="utf-8")
+        for path in SKILLS:
+            self.assertIn(f"| {path.parent.name} |", listed)
+        for name in ("README.md", "README.tr.md"):
+            text = (ROOT / name).read_text(encoding="utf-8")
+            for example in (ROOT / "examples").glob("*-*.md"):
+                self.assertIn(f"examples/{example.name}", text, name)
+
+    def test_descriptions_are_plain_yaml(self):
+        for path in SKILLS:
+            head = path.read_text(encoding="utf-8").split("---\n")[1]
+            for line in head.strip().splitlines():
+                value = line.split(": ", 1)[1]
+                if not value.startswith('"'):
+                    self.assertNotRegex(value, r": | #", path.parent.name)
+
+    def test_changelog_starts_with_the_current_version(self):
+        version = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))["version"]
+        first = re.search(r"^## (\S+)", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), re.M)
+        self.assertEqual(first.group(1), version)
 
     def test_manifests(self):
         plugin = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
